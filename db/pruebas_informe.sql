@@ -63,9 +63,9 @@ BEGIN;
 UPDATE lote SET stock_actual = 999 WHERE id_lote = 2;
 ROLLBACK;
 
--- P12 (RN-25). Cerrar noviembre antes de que termine  -> DEBE FALLAR
+-- P12 (RN-25). Cerrar el mes en curso antes de que termine  -> DEBE FALLAR
 BEGIN;
-CALL sp_cerrar_mes(2026, 11, 4);
+CALL sp_cerrar_mes(EXTRACT(YEAR FROM CURRENT_DATE)::int, EXTRACT(MONTH FROM CURRENT_DATE)::int, 4);
 ROLLBACK;
 
 -- P13 (RN-25). Cerrar octubre por segunda vez  -> DEBE FALLAR

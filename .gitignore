@@ -21,3 +21,7 @@ desktop.ini
 # Editores
 .vscode/
 .idea/
+
+# Material de apoyo que no va al repositorio
+presentacion/
+informe/Informe_Botica_Brisas_v8.docx

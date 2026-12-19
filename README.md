@@ -28,10 +28,10 @@ php artisan serve                                # abrir http://localhost:8000
 
 | Carpeta | Qué hay |
 |---|---|
-| `db/` | Scripts de la base de datos (versión 5.1) y baterías de pruebas. |
+| `db/` | Scripts de la base de datos (versión 5.2) y baterías de pruebas. |
 | `backend/` | API REST en Laravel 12 con arquitectura por capas. Ver [backend/README.md](backend/README.md). |
 | `frontend/` | Aplicación web en Vue 3 basada en los prototipos. Ver [frontend/README.md](frontend/README.md). |
-| `informe/` | Informe del curso (`Informe_Botica_Brisas_v5.docx` y `.pdf`). |
+| `informe/` | Informe del curso (`Informe_Botica_Brisas_v9.docx` y `.pdf`). |
 | `diagramas/` | Diagramas E-R (por área y consolidado) y diagramas de flujo de los disparadores. |
 | `prototipos/` | Pantallas de Figma de la aplicación web (material del sistema, fuera del informe). |
 | `referencias/` | Entregable 2 anterior (versión 4). |
@@ -42,13 +42,14 @@ php artisan serve                                # abrir http://localhost:8000
 
 | Script | Contenido |
 |---|---|
-| `01_tablas.sql` | 17 tablas, restricciones, disparadores y el procedimiento `sp_cerrar_mes` |
+| `01_tablas.sql` | 17 tablas, restricciones, disparadores y el procedimiento `sp_cerrar_mes` (la tabla 18, `historial_vencimiento`, la agrega el script 06) |
 | `02_datos.sql` | Datos de prueba de agosto a noviembre de 2026 |
 | `03_vistas.sql` | 10 vistas (stock, kárdex, valorización, ganancias, promociones) |
 | `04_roles.sql` | Roles `rol_dueno` (administrador), `rol_recepcionista` (técnico) y el usuario de conexión `app_web` |
 | `05_pruebas.sql` | Pruebas del equipo (no forma parte de la carga) |
 | `06_mejoras.sql` | Versión 5.1: corrige los 7 puntos de mejora de la sección 9.3 del informe y agrega los permisos que necesita el rol técnico |
 | `07_tecnico.sql` | Versión 5.2: rol Técnico (bajas, ajustes y proveedores) y seguridad por filas: el técnico solo ve sus ventas del día |
+| `08_administradora.sql` | Cambia la cuenta de prueba `duena` por `administradora` |
 | `pruebas_informe.sql` | 42 pruebas, cada una dentro de `BEGIN … ROLLBACK` (no forma parte de la carga) |
 
 ### Cómo crearla con Docker (recomendado)
@@ -59,7 +60,7 @@ php artisan serve                                # abrir http://localhost:8000
 La primera vez el contenedor **`botica-brisas-db`** (PostgreSQL 18) crea la base `botica_brisas` y hace lo siguiente:
 
 - Fija la zona horaria en America/Lima.
-- Ejecuta 01 → 02 → 03 → 04 → 06 → 07.
+- Ejecuta 01 → 02 → 03 → 04 → 06 → 07 → 08.
 - Pone la clave de `app_web`.
 
 Los datos quedan en el volumen `botica-brisas_datos_botica`.
