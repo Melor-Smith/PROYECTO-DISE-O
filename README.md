@@ -29,6 +29,7 @@ php artisan serve                                # abrir http://localhost:8000
 | Carpeta | Qué hay |
 |---|---|
 | `db/` | Scripts de la base de datos (versión 5.2) y baterías de pruebas. |
+| `respaldo/` | Respaldo de la base para restaurar en PostgreSQL 18 con pgAdmin. Ver [respaldo/README.md](respaldo/README.md). |
 | `backend/` | API REST en Laravel 12 con arquitectura por capas. Ver [backend/README.md](backend/README.md). |
 | `frontend/` | Aplicación web en Vue 3 basada en los prototipos. Ver [frontend/README.md](frontend/README.md). |
 | `informe/` | Informe del curso (`Informe_Botica_Brisas_v9.docx` y `.pdf`). |
